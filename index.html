@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>رف عبد الله - تنظيم المعرفة</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary: #2c3e50;
+            --accent: #d4a373;
+            --bg: #f4f6f8; /* لون خلفية أهدأ */
+            --white: #ffffff;
+            --shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+
+        * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background-color: var(--bg);
+            margin: 0;
+            padding: 15px;
+            color: var(--primary);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding-bottom: 50px;
+        }
+
+        /* --- Header Styling --- */
+        header {
+            text-align: center;
+            margin-bottom: 25px;
+            padding: 25px;
+            background: var(--white);
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+            border-bottom: 4px solid var(--accent);
+        }
+
+        .logo h1 { margin: 0; color: var(--primary); font-size: 2rem; font-weight: 800; }
+        .logo p { margin: 8px 0 0; color: var(--accent); font-weight: 500; font-size: 0.95rem; }
+
+        .info-bar {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            font-size: 0.85rem;
+            margin-top: 15px;
+            color: #666;
+            gap: 15px;
+            background: #f9f9f9;
+            padding: 10px;
+            border-radius: 10px;
+        }
+
+        /* --- Controls Row (Search & Stats) --- */
+        .controls-row {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+            flex-wrap: wrap; /* مهم للجوال */
+        }
+
+        .stats {
+            background: var(--primary);
+            color: white;
+            padding: 12px 20px;
+            border-radius: 12px;
+            font-weight: bold;
+            font-size: 0.9rem;
+            box-shadow: 0 4px 10px rgba(44, 62, 80, 0.2);
+            flex: 0 0 auto;
+        }
+
+        .search-container {
+            position: relative;
+            flex-grow: 1;
+            min-width: 250px; /* ضمان عرض مناسب */
+        }
+
+        input#searchInput {
+            width: 100%;
+            padding: 15px 45px 15px 20px; /* مساحة للأيقونة */
+            border-radius: 15px;
+            border: 2px solid #eee;
+            font-size: 1rem;
+            outline: none;
+            transition: all 0.3s ease;
+            font-family: 'Tajawal';
+            box-shadow: var(--shadow);
+        }
+
+        input#searchInput:focus { 
+            border-color: var(--accent); 
+            box-shadow: 0 0 0 4px rgba(212, 163, 115, 0.1); 
+        }
+
+        /* أيقونة البحث داخل الحقل */
+        .search-icon {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #aaa;
+        }
+
+        /* زر التحديث */
+        .refresh-btn {
+            background: var(--white);
+            border: none;
+            color: var(--primary);
+            width: 50px;
+            height: 50px;
+            border-radius: 15px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: 0.3s;
+            font-size: 1.2rem;
+            box-shadow: var(--shadow);
+            flex-shrink: 0;
+        }
+
+        .refresh-btn:hover { background: var(--accent); color: white; transform: translateY(-2px); }
+        .refresh-btn:active { transform: scale(0.95); }
+        .refresh-btn.spinning i { animation: spin 0.8s linear infinite; }
+        @keyframes spin { 100% { transform: rotate(360deg); } }
+
+        /* --- Table / Cards Styling --- */
+        .table-wrapper {
+            background: transparent; /* شفاف لأننا سنستخدم البطاقات */
+        }
+
+        table {
+            width: 100%;
+            border-collapse: separate; 
+            border-spacing: 0 10px; /* مسافة بين الصفوف */
+            min-width: 100%;
+        }
+
+        thead { display: table-header-group; }
+        
+        /* تصميم الصفوف على الكمبيوتر */
+        tbody tr {
+            background: var(--white);
+            box-shadow: var(--shadow);
+            transition: transform 0.2s;
+            border-radius: 10px; 
+        }
+
+        tbody tr:hover { transform: translateY(-2px); }
+
+        th { 
+            background-color: transparent; 
+            color: #888; 
+            padding: 10px 20px; 
+            font-size: 0.9rem;
+            font-weight: bold;
+        }
+        
+        td { 
+            padding: 20px; 
+            border: none; 
+            background: var(--white);
+        }
+
+        /* تدوير الزوايا للصفوف */
+        td:first-child { border-top-right-radius: 12px; border-bottom-right-radius: 12px; }
+        td:last-child { border-top-left-radius: 12px; border-bottom-left-radius: 12px; }
+
+        /* --- Mobile Responsive Design (The Magic) --- */
+        @media screen and (max-width: 768px) {
+            .controls-row { gap: 10px; }
+            .stats { width: 100%; text-align: center; margin-bottom: 5px; }
+            .search-container { width: calc(100% - 60px); } /* عرض البحث بجانب زر التحديث */
+            
+            /* تحويل الجدول إلى بطاقات */
+            table, thead, tbody, th, td, tr { display: block; }
+            thead { display: none; } /* إخفاء العناوين */
+            
+            tbody tr {
+                margin-bottom: 15px;
+                border-radius: 15px;
+                padding: 15px;
+                border: 1px solid #eee;
+            }
+
+            td {
+                padding: 10px 0;
+                border-bottom: 1px dashed #eee;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                text-align: left;
+            }
+
+            td:last-child { border-bottom: none; padding-bottom: 0; }
+            td:first-child { padding-top: 0; border-radius: 0; }
+            
+            /* إضافة العناوين تلقائياً */
+            td::before {
+                content: attr(data-label);
+                font-weight: bold;
+                color: var(--accent);
+                margin-left: 10px;
+                font-size: 0.9rem;
+            }
+        }
+
+        /* --- Pagination --- */
+        .pagination { display: flex; justify-content: center; padding: 20px 0; gap: 8px; flex-wrap: wrap; }
+        .pagination button {
+            width: 40px; height: 40px;
+            border: none;
+            background: var(--white);
+            color: var(--primary);
+            border-radius: 10px;
+            cursor: pointer;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            font-weight: bold;
+            transition: 0.2s;
+        }
+        .pagination button.active { background: var(--primary); color: white; transform: scale(1.1); }
+        .pagination button:hover:not(.active) { background: #eee; }
+
+        /* --- Suggestions --- */
+        .suggestions {
+            position: absolute; top: 60px; width: 100%; background: white;
+            border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            z-index: 100; display: none; overflow: hidden;
+        }
+        .suggestions div { padding: 15px; cursor: pointer; border-bottom: 1px solid #f5f5f5; transition: 0.2s; }
+        .suggestions div:hover { background: #f9f9f9; color: var(--accent); padding-right: 25px; }
+
+        .loading-overlay { 
+            text-align: center; padding: 40px; color: var(--accent); 
+            font-weight: bold; font-size: 1.1rem;
+            background: rgba(255,255,255,0.8); border-radius: 15px;
+        }
+        
+        .shelf-badge {
+            background: #eef2f5; color: var(--primary);
+            padding: 5px 12px; border-radius: 6px; font-weight: bold;
+            font-size: 0.9rem; display: inline-block;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <div class="logo">
+            <h1>رف عبد الله</h1>
+            <p>حيث ترتب المعرفة، ويسهل الوصول إليها</p>
+        </div>
+        <div class="info-bar" id="dateTime">جاري ضبط الوقت...</div>
+    </header>
+
+    <div class="controls-row">
+        <div class="stats">
+            📚 الكتب: <span id="totalBooks">0</span>
+        </div>
+        
+        <div class="search-container">
+            <input type="text" id="searchInput" placeholder="ابحث عن كتاب أو مؤلف..." oninput="handleSearch()">
+            <i class="fa-solid fa-magnifying-glass search-icon"></i>
+            <div id="suggestions" class="suggestions"></div>
+        </div>
+
+        <button class="refresh-btn" id="refreshBtn" onclick="fetchData()" title="تحديث البيانات">
+            <i class="fa-solid fa-rotate"></i>
+        </button>
+    </div>
+
+    <div class="table-wrapper">
+        <div id="loader" class="loading-overlay">
+            <i class="fa-solid fa-cloud-arrow-down fa-bounce"></i><br><br>
+            جاري جلب البيانات من الرفوف...
+        </div>
+        <table id="booksTable" style="display:none;">
+            <thead>
+                <tr>
+                    <th>اسم الكتاب</th>
+                    <th>المؤلف</th>
+                    <th>رقم الرف</th>
+                    <th>ملاحظات</th>
+                </tr>
+            </thead>
+            <tbody id="tableBody"></tbody>
+        </table>
+        <div class="pagination" id="pagination"></div>
+    </div>
+</div>
+
+<script>
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycby3rFzCpNlN1xpDPO-buiRVcTUgxX0l0PhREL2Mm8NbklmABbPmXZ--KGHAxK0ZYB-V/exec"; 
+
+    let allBooks = [];
+    let filteredBooks = [];
+    let currentPage = 1;
+    const rowsPerPage = 5;
+
+    // --- Time Function ---
+    function updateDateTime() {
+        const now = new Date();
+        const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+        const gregorian = now.toLocaleDateString('ar-SA', options);
+        const hijri = new Intl.DateTimeFormat('ar-SA-u-ca-islamic', options).format(now);
+        const time = now.toLocaleTimeString('ar-SA', {hour: '2-digit', minute:'2-digit'});
+        document.getElementById('dateTime').innerHTML = 
+            `<span>${gregorian}</span> | <span>${hijri}</span> | <span>${time}</span>`;
+    }
+    setInterval(updateDateTime, 1000);
+    updateDateTime();
+
+    // --- Fetch Data ---
+    async function fetchData() {
+        const btn = document.getElementById('refreshBtn');
+        const loader = document.getElementById('loader');
+        const table = document.getElementById('booksTable');
+        const pagination = document.getElementById('pagination');
+
+        btn.classList.add('spinning');
+        loader.style.display = 'block';
+        table.style.display = 'none';
+        pagination.style.display = 'none';
+
+        try {
+            const response = await fetch(SCRIPT_URL);
+            const data = await response.json();
+            
+            allBooks = data.map(item => ({
+                title: item.title || item[0],
+                author: item.author || item[1],
+                shelf: item.shelf || item[2],
+                notes: item.notes || item[3]
+            }));
+
+            filteredBooks = allBooks;
+            loader.style.display = 'none';
+            table.style.display = 'table';
+            pagination.style.display = 'flex';
+            renderTable();
+        } catch (error) {
+            loader.innerHTML = "<div style='color:red'>❌ تأكد من الاتصال بالإنترنت</div>";
+            console.error(error);
+        } finally {
+            setTimeout(() => btn.classList.remove('spinning'), 800);
+        }
+    }
+
+    // --- Search Logic ---
+    function handleSearch() {
+        const query = document.getElementById('searchInput').value.toLowerCase();
+        const suggestionsDiv = document.getElementById('suggestions');
+        
+        if (query.length < 1) {
+            suggestionsDiv.style.display = 'none';
+            filteredBooks = allBooks;
+        } else {
+            filteredBooks = allBooks.filter(book => 
+                (book.title && String(book.title).toLowerCase().includes(query)) || 
+                (book.author && String(book.author).toLowerCase().includes(query))
+            );
+
+            suggestionsDiv.innerHTML = '';
+            const hints = filteredBooks.slice(0, 5);
+            if (hints.length > 0) {
+                suggestionsDiv.style.display = 'block';
+                hints.forEach(book => {
+                    const div = document.createElement('div');
+                    div.innerHTML = `<strong>${book.title}</strong> <small style='color:#888'>(${book.author})</small>`;
+                    div.onclick = () => {
+                        document.getElementById('searchInput').value = book.title;
+                        suggestionsDiv.style.display = 'none';
+                        handleSearch();
+                    };
+                    suggestionsDiv.appendChild(div);
+                });
+            } else {
+                suggestionsDiv.style.display = 'none';
+            }
+        }
+        currentPage = 1;
+        renderTable();
+    }
+
+    // --- Render Table (Updated for Mobile Cards) ---
+    function renderTable() {
+        const tbody = document.getElementById('tableBody');
+        tbody.innerHTML = '';
+        document.getElementById('totalBooks').innerText = filteredBooks.length;
+        
+        const start = (currentPage - 1) * rowsPerPage;
+        const end = start + rowsPerPage;
+        const pageItems = filteredBooks.slice(start, end);
+
+        if (pageItems.length === 0) {
+            tbody.innerHTML = '<tr><td colspan="4" style="text-align:center; padding:40px;">🔍 لا توجد كتب بهذا الاسم</td></tr>';
+            return;
+        }
+
+        pageItems.forEach(book => {
+            const tr = document.createElement('tr');
+            // استخدام data-label ضروري لظهور العناوين في الموبايل
+            tr.innerHTML = `
+                <td data-label="اسم الكتاب"><strong>${book.title || '-'}</strong></td>
+                <td data-label="المؤلف">${book.author || '-'}</td>
+                <td data-label="رقم الرف"><span class="shelf-badge">${book.shelf || '-'}</span></td>
+                <td data-label="ملاحظات"><small style="color:#666">${book.notes || ''}</small></td>
+            `;
+            tbody.appendChild(tr);
+        });
+        renderPagination();
+    }
+
+    function renderPagination() {
+        const paginationDiv = document.getElementById('pagination');
+        const pageCount = Math.ceil(filteredBooks.length / rowsPerPage);
+        paginationDiv.innerHTML = '';
+
+        if (pageCount <= 1) return;
+
+        // عرض 5 صفحات كحد أقصى للحفاظ على الشكل
+        let startPage = Math.max(1, currentPage - 2);
+        let endPage = Math.min(pageCount, startPage + 4);
+        
+        if (endPage - startPage < 4) {
+            startPage = Math.max(1, endPage - 4);
+        }
+
+        for (let i = startPage; i <= endPage; i++) {
+            const btn = document.createElement('button');
+            btn.innerText = i;
+            if (i === currentPage) btn.className = 'active';
+            btn.onclick = () => {
+                currentPage = i;
+                renderTable();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            };
+            paginationDiv.appendChild(btn);
+        }
+    }
+
+    window.onload = fetchData;
+</script>
+
+</body>
+</html>
